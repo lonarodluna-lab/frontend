@@ -4,14 +4,16 @@
  * this function dynamically maps the seeded product names and categories to beautiful,
  * high-resolution tea images from Unsplash.
  */
+import { resolveAssetUrl } from './api';
+
 export const getProductImage = (product) => {
   if (!product) return '/placeholder.svg';
-  
+
   const img = product.images?.[0];
-  
+
   // If the image is a custom upload (e.g. from the admin panel), use it directly
   if (img && img.startsWith('/uploads/')) {
-    return img;
+    return resolveAssetUrl(img);
   }
   
   const name = product.name?.toLowerCase() || '';

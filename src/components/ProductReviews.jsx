@@ -3,6 +3,7 @@ import axios from 'axios';
 import { Star, Upload, X } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useSelector } from 'react-redux';
+import { resolveAssetUrl } from '../utils/api';
 
 const ProductReviews = ({ product, onReviewSubmitted }) => {
   const [rating, setRating] = useState(5);
@@ -180,7 +181,7 @@ const ProductReviews = ({ product, onReviewSubmitted }) => {
               </p>
               {review.image && (
                 <div className="mt-2 h-32 w-32 rounded-lg overflow-hidden border border-gray-100 dark:border-gray-800 cursor-pointer hover:opacity-90 transition">
-                  <img src={review.image} alt="Review photo" className="w-full h-full object-cover" onClick={() => window.open(review.image, '_blank')} />
+                  <img src={resolveAssetUrl(review.image)} alt="Review photo" className="w-full h-full object-cover" onClick={() => window.open(resolveAssetUrl(review.image), '_blank')} />
                 </div>
               )}
             </div>

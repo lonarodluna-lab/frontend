@@ -4,6 +4,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import { ShoppingCart, User, LogOut, Leaf, Search, Heart, Phone, Send, Menu, X } from 'lucide-react';
 import { logout } from '../store/authSlice';
 import { useTranslation } from 'react-i18next';
+import { resolveAssetUrl } from '../utils/api';
 
 const Header = () => {
   const { userInfo } = useSelector((state) => state.auth);
@@ -137,8 +138,8 @@ const Header = () => {
                 <Link to="/profile" className="flex items-center space-x-2 hover:text-tea-gold transition">
                   {userInfo.avatar ? (
                     <img 
-                      src={userInfo.avatar} 
-                      alt={userInfo.name} 
+                      src={resolveAssetUrl(userInfo.avatar)}
+                      alt={userInfo.name}
                       className="h-6 w-6 rounded-full object-cover border border-tea-gold/50" 
                     />
                   ) : (

@@ -3,6 +3,7 @@ import axios from 'axios';
 import { MessageCircle, X, Send } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { resolveAssetUrl } from '../utils/api';
 
 const AIAssistant = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -106,7 +107,7 @@ const AIAssistant = () => {
                   </div>
                   {msg.product && (
                     <div className="bg-white dark:bg-[#23312B] rounded-xl shadow-md dark:shadow-black/40 overflow-hidden border border-tea-green/30 dark:border-[#3A5243] mt-1 max-w-[240px]">
-                      <img src={msg.product.images?.[0] || '/placeholder.svg'} alt={msg.product.name} className="w-full h-32 object-cover" />
+                      <img src={resolveAssetUrl(msg.product.images?.[0]) || '/placeholder.svg'} alt={msg.product.name} className="w-full h-32 object-cover" />
                       <div className="p-3">
                         <h4 className="font-bold text-tea-dark dark:text-tea-light text-sm mb-1">{msg.product.name}</h4>
                         <p className="text-xs text-gray-500 dark:text-gray-400 line-clamp-3 mb-2">{msg.product.description}</p>

@@ -10,6 +10,7 @@ import {
   Eye, EyeOff, ArrowLeft, Key
 } from 'lucide-react';
 import { setCredentials } from '../store/authSlice';
+import { resolveAssetUrl } from '../utils/api';
 import toast from 'react-hot-toast';
 
 const Profile = () => {
@@ -194,10 +195,10 @@ const Profile = () => {
                     <Loader2 className="w-8 h-8 animate-spin text-white" />
                   </div>
                 ) : avatar ? (
-                  <img 
-                    src={avatar} 
-                    alt={name} 
-                    className="w-full h-full object-cover" 
+                  <img
+                    src={resolveAssetUrl(avatar)}
+                    alt={name}
+                    className="w-full h-full object-cover"
                   />
                 ) : (
                   <User className="w-16 h-16 text-tea-green" />
@@ -475,9 +476,9 @@ const Profile = () => {
                         {order.orderItems.map((item, index) => (
                           <div key={index} className="flex items-center justify-between gap-3 bg-white dark:bg-[#23312B]/60 p-2 rounded-xl border border-gray-100 dark:border-[#3A5243]/50">
                             <div className="flex items-center gap-3">
-                              <img 
-                                src={item.image} 
-                                alt={item.name} 
+                              <img
+                                src={resolveAssetUrl(item.image)}
+                                alt={item.name}
                                 className="w-12 h-12 rounded-lg object-cover bg-gray-50 dark:bg-[#1A2421] border border-gray-100 dark:border-[#3A5243]"
                                 onError={(e) => { e.target.src = '/placeholder.svg'; }}
                               />
